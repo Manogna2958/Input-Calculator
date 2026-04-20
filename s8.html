@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h3>Simple 2-Input Calculator</h3>
+    
+    <!-- Input Fields -->
+    <input type="number" id="num1" placeholder="First Number">
+    <input type="number" id="num2" placeholder="Second Number">
+    <br><br>
+
+    <!-- Four Buttons -->
+    <button onclick="calculate('add')">Add</button>
+    <button onclick="calculate('sub')">Subtract</button>
+    <button onclick="calculate('mul')">Multiply</button>
+    <button onclick="calculate('div')">Divide</button>
+
+    <p id="result">Result: </p>
+
+    <script>
+        function calculate(operation) {
+            // Retrieve values from inputs and convert to numbers
+            const val1 = parseFloat(document.getElementById('num1').value);
+            const val2 = parseFloat(document.getElementById('num2').value);
+            let res = 0;
+
+            if (isNaN(val1) || isNaN(val2)) {
+                document.getElementById('result').innerText = "Please enter valid numbers.";
+                return;
+            }
+
+            // Perform operation based on button clicked
+            if (operation === 'add') res = val1 + val2;
+            else if (operation === 'sub') res = val1 - val2;
+            else if (operation === 'mul') res = val1 * val2;
+            else if (operation === 'div') res = val2 !== 0 ? val1 / val2 : "Error (Div by 0)";
+
+            document.getElementById('result').innerText = "Result: " + res;
+        }
+    </script>
+</body>
+</html>
